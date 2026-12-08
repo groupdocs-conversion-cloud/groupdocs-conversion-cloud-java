@@ -36,6 +36,9 @@ public class TestFiles {
     public static TestFile NotExist = new TestFile("NotExist.docx", "some-folder/");
     public static TestFile PasswordProtectedDocx = new TestFile("password-protected.docx", "WordProcessing/");
     public static TestFile FourPagesDocx = new TestFile("four-pages.docx", "WordProcessing/");    
+    public static TestFile EmailWithAttachments = new TestFile("with-attachments.msg", "Email/");
+    public static TestFile PptxWithNotes = new TestFile("with-notes.pptx", "Presentation/");
+    public static TestFile DwgThreeLayouts = new TestFile("three-layouts-with-layers.dwg", "Cad/");
     
     static {
         PasswordProtectedDocx.setPassword("password");
@@ -48,6 +51,9 @@ public class TestFiles {
         files.add(OnePageDocx);
         files.add(PasswordProtectedDocx);
         files.add(FourPagesDocx);
+        files.add(EmailWithAttachments);
+        files.add(PptxWithNotes);
+        files.add(DwgThreeLayouts);
 
         return files; 
     } 

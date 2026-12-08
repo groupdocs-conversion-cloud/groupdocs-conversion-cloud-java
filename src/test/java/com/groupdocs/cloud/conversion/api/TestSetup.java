@@ -8,6 +8,7 @@ import org.junit.runners.Suite.SuiteClasses;
 @SuiteClasses({
     AuthApiTests.class,
     ConvertApiTests.class,
+    NewOptionsApiTests.class,
     InfoApiTests.class,
     StorageApiTests.class,
     FolderApiTests.class,

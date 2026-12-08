@@ -57,6 +57,9 @@ public class WebConvertOptions extends ConvertOptions {
   @SerializedName("zoom")
   private Integer zoom = null;
 
+  @SerializedName("slideShow")
+  private Boolean slideShow = null;
+
   public WebConvertOptions usePdf(Boolean usePdf) {
     this.usePdf = usePdf;
     return this;
@@ -129,6 +132,24 @@ public class WebConvertOptions extends ConvertOptions {
     this.zoom = zoom;
   }
 
+  public WebConvertOptions slideShow(Boolean slideShow) {
+    this.slideShow = slideShow;
+    return this;
+  }
+
+   /**
+   * Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false
+   * @return slideShow
+  **/
+  @ApiModelProperty(required = true, value = "Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false")
+  public Boolean getSlideShow() {
+    return slideShow;
+  }
+
+  public void setSlideShow(Boolean slideShow) {
+    this.slideShow = slideShow;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -143,12 +164,13 @@ public class WebConvertOptions extends ConvertOptions {
         Objects.equals(this.fixedLayout, webConvertOptions.fixedLayout) &&
         Objects.equals(this.fixedLayoutShowBorders, webConvertOptions.fixedLayoutShowBorders) &&
         Objects.equals(this.zoom, webConvertOptions.zoom) &&
+        Objects.equals(this.slideShow, webConvertOptions.slideShow) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(usePdf, fixedLayout, fixedLayoutShowBorders, zoom, super.hashCode());
+    return Objects.hash(usePdf, fixedLayout, fixedLayoutShowBorders, zoom, slideShow, super.hashCode());
   }
 
 
@@ -161,6 +183,7 @@ public class WebConvertOptions extends ConvertOptions {
     sb.append("    fixedLayout: ").append(toIndentedString(fixedLayout)).append("\n");
     sb.append("    fixedLayoutShowBorders: ").append(toIndentedString(fixedLayoutShowBorders)).append("\n");
     sb.append("    zoom: ").append(toIndentedString(zoom)).append("\n");
+    sb.append("    slideShow: ").append(toIndentedString(slideShow)).append("\n");
     sb.append("}");
     return sb.toString();
   }

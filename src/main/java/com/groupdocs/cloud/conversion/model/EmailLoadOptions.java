@@ -90,6 +90,61 @@ public class EmailLoadOptions extends LoadOptions {
   @SerializedName("fontSubstitutes")
   private Map<String, String> fontSubstitutes = null;
 
+  @SerializedName("mergeAttachments")
+  private Boolean mergeAttachments = null;
+
+  /**
+   * Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+   */
+  @JsonAdapter(PageLayoutEnum.Adapter.class)
+  public enum PageLayoutEnum {
+    NONE("None"),
+    
+    SCALETOPAGEWIDTH("ScaleToPageWidth"),
+    
+    SCALETOPAGEHEIGHT("ScaleToPageHeight");
+
+    private String value;
+
+    PageLayoutEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static PageLayoutEnum fromValue(String text) {
+      for (PageLayoutEnum b : PageLayoutEnum.values()) {
+        if (String.valueOf(b.value).equals(text)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<PageLayoutEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PageLayoutEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public PageLayoutEnum read(final JsonReader jsonReader) throws IOException {
+        String value = jsonReader.nextString();
+        return PageLayoutEnum.fromValue(String.valueOf(value));
+      }
+    }
+  }
+
+  @SerializedName("pageLayout")
+  private PageLayoutEnum pageLayout = null;
+
   public EmailLoadOptions preserveOriginalDate(Boolean preserveOriginalDate) {
     this.preserveOriginalDate = preserveOriginalDate;
     return this;
@@ -358,6 +413,42 @@ public class EmailLoadOptions extends LoadOptions {
     this.fontSubstitutes = fontSubstitutes;
   }
 
+  public EmailLoadOptions mergeAttachments(Boolean mergeAttachments) {
+    this.mergeAttachments = mergeAttachments;
+    return this;
+  }
+
+   /**
+   * When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
+   * @return mergeAttachments
+  **/
+  @ApiModelProperty(required = true, value = "When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false")
+  public Boolean getMergeAttachments() {
+    return mergeAttachments;
+  }
+
+  public void setMergeAttachments(Boolean mergeAttachments) {
+    this.mergeAttachments = mergeAttachments;
+  }
+
+  public EmailLoadOptions pageLayout(PageLayoutEnum pageLayout) {
+    this.pageLayout = pageLayout;
+    return this;
+  }
+
+   /**
+   * Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+   * @return pageLayout
+  **/
+  @ApiModelProperty(required = true, value = "Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None")
+  public PageLayoutEnum getPageLayout() {
+    return pageLayout;
+  }
+
+  public void setPageLayout(PageLayoutEnum pageLayout) {
+    this.pageLayout = pageLayout;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -382,12 +473,14 @@ public class EmailLoadOptions extends LoadOptions {
         Objects.equals(this.displayHeader, emailLoadOptions.displayHeader) &&
         Objects.equals(this.defaultFont, emailLoadOptions.defaultFont) &&
         Objects.equals(this.fontSubstitutes, emailLoadOptions.fontSubstitutes) &&
+        Objects.equals(this.mergeAttachments, emailLoadOptions.mergeAttachments) &&
+        Objects.equals(this.pageLayout, emailLoadOptions.pageLayout) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(preserveOriginalDate, fieldLabels, timeZoneOffset, displaySent, displaySubject, displayAttachments, displayEmailAddresses, displayBccEmailAddress, displayCcEmailAddress, displayToEmailAddress, displayFromEmailAddress, displayHeader, defaultFont, fontSubstitutes, super.hashCode());
+    return Objects.hash(preserveOriginalDate, fieldLabels, timeZoneOffset, displaySent, displaySubject, displayAttachments, displayEmailAddresses, displayBccEmailAddress, displayCcEmailAddress, displayToEmailAddress, displayFromEmailAddress, displayHeader, defaultFont, fontSubstitutes, mergeAttachments, pageLayout, super.hashCode());
   }
 
 
@@ -410,6 +503,8 @@ public class EmailLoadOptions extends LoadOptions {
     sb.append("    displayHeader: ").append(toIndentedString(displayHeader)).append("\n");
     sb.append("    defaultFont: ").append(toIndentedString(defaultFont)).append("\n");
     sb.append("    fontSubstitutes: ").append(toIndentedString(fontSubstitutes)).append("\n");
+    sb.append("    mergeAttachments: ").append(toIndentedString(mergeAttachments)).append("\n");
+    sb.append("    pageLayout: ").append(toIndentedString(pageLayout)).append("\n");
     sb.append("}");
     return sb.toString();
   }

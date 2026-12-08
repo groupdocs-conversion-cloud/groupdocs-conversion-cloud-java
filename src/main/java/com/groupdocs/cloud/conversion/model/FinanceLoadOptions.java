@@ -28,14 +28,42 @@
 package com.groupdocs.cloud.conversion.model;
 
 import java.util.Objects;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
 import com.groupdocs.cloud.conversion.model.LoadOptions;
 import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import java.io.IOException;
 
 /**
  * Options for loading Finance documents
  */
 @ApiModel(description = "Options for loading Finance documents")
 public class FinanceLoadOptions extends LoadOptions {
+  @SerializedName("skipExternalResources")
+  private Boolean skipExternalResources = null;
+
+  public FinanceLoadOptions skipExternalResources(Boolean skipExternalResources) {
+    this.skipExternalResources = skipExternalResources;
+    return this;
+  }
+
+   /**
+   * If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+   * @return skipExternalResources
+  **/
+  @ApiModelProperty(required = true, value = "If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true")
+  public Boolean getSkipExternalResources() {
+    return skipExternalResources;
+  }
+
+  public void setSkipExternalResources(Boolean skipExternalResources) {
+    this.skipExternalResources = skipExternalResources;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -45,12 +73,14 @@ public class FinanceLoadOptions extends LoadOptions {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return super.equals(o);
+    FinanceLoadOptions financeLoadOptions = (FinanceLoadOptions) o;
+    return Objects.equals(this.skipExternalResources, financeLoadOptions.skipExternalResources) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.hashCode());
+    return Objects.hash(skipExternalResources, super.hashCode());
   }
 
 
@@ -59,6 +89,7 @@ public class FinanceLoadOptions extends LoadOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class FinanceLoadOptions {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    skipExternalResources: ").append(toIndentedString(skipExternalResources)).append("\n");
     sb.append("}");
     return sb.toString();
   }

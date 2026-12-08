@@ -34,6 +34,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.groupdocs.cloud.conversion.model.ConvertOptions;
+import com.groupdocs.cloud.conversion.model.MarkdownConvertOptions;
 import com.groupdocs.cloud.conversion.model.RtfConvertOptions;
 import com.groupdocs.cloud.conversion.model.WatermarkOptions;
 import io.swagger.annotations.ApiModel;
@@ -248,6 +249,9 @@ public class WordProcessingConvertOptions extends ConvertOptions {
   @SerializedName("rtfOptions")
   private RtfConvertOptions rtfOptions = null;
 
+  @SerializedName("markdownOptions")
+  private MarkdownConvertOptions markdownOptions = null;
+
   public WordProcessingConvertOptions width(Integer width) {
     this.width = width;
     return this;
@@ -344,10 +348,10 @@ public class WordProcessingConvertOptions extends ConvertOptions {
   }
 
    /**
-   * Recognition mode when converting from pdf
+   * Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
    * @return pdfRecognitionMode
   **/
-  @ApiModelProperty(required = true, value = "Recognition mode when converting from pdf")
+  @ApiModelProperty(required = true, value = "Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.")
   public PdfRecognitionModeEnum getPdfRecognitionMode() {
     return pdfRecognitionMode;
   }
@@ -410,6 +414,24 @@ public class WordProcessingConvertOptions extends ConvertOptions {
     this.rtfOptions = rtfOptions;
   }
 
+  public WordProcessingConvertOptions markdownOptions(MarkdownConvertOptions markdownOptions) {
+    this.markdownOptions = markdownOptions;
+    return this;
+  }
+
+   /**
+   * Markdown specific convert options
+   * @return markdownOptions
+  **/
+  @ApiModelProperty(value = "Markdown specific convert options")
+  public MarkdownConvertOptions getMarkdownOptions() {
+    return markdownOptions;
+  }
+
+  public void setMarkdownOptions(MarkdownConvertOptions markdownOptions) {
+    this.markdownOptions = markdownOptions;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -429,12 +451,13 @@ public class WordProcessingConvertOptions extends ConvertOptions {
         Objects.equals(this.pageSize, wordProcessingConvertOptions.pageSize) &&
         Objects.equals(this.pageOrientation, wordProcessingConvertOptions.pageOrientation) &&
         Objects.equals(this.rtfOptions, wordProcessingConvertOptions.rtfOptions) &&
+        Objects.equals(this.markdownOptions, wordProcessingConvertOptions.markdownOptions) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(width, height, dpi, password, zoom, pdfRecognitionMode, pageSize, pageOrientation, rtfOptions, super.hashCode());
+    return Objects.hash(width, height, dpi, password, zoom, pdfRecognitionMode, pageSize, pageOrientation, rtfOptions, markdownOptions, super.hashCode());
   }
 
 
@@ -452,6 +475,7 @@ public class WordProcessingConvertOptions extends ConvertOptions {
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    pageOrientation: ").append(toIndentedString(pageOrientation)).append("\n");
     sb.append("    rtfOptions: ").append(toIndentedString(rtfOptions)).append("\n");
+    sb.append("    markdownOptions: ").append(toIndentedString(markdownOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }

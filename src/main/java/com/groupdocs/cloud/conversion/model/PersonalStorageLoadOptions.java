@@ -73,10 +73,10 @@ public class PersonalStorageLoadOptions extends LoadOptions {
   }
 
    /**
-   * Controls how many levels in depth to perform conversion
+   * How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.
    * @return depth
   **/
-  @ApiModelProperty(required = true, value = "Controls how many levels in depth to perform conversion")
+  @ApiModelProperty(required = true, value = "How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.")
   public Integer getDepth() {
     return depth;
   }

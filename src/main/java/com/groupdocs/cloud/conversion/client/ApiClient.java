@@ -95,7 +95,7 @@ public class ApiClient {
         this.json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("java-sdk/26.8");
+        setUserAgent("java-sdk/26.12");
 
         // Set connection timeout
         setConnectTimeout(configuration.getTimeout());

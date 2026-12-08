@@ -95,6 +95,58 @@ public class CadLoadOptions extends LoadOptions {
     }
   }
 
+  /**
+   * Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+   */
+  @JsonAdapter(LayoutScopeEnum.Adapter.class)
+  public enum LayoutScopeEnum {
+    BOTH("Both"),
+    
+    MODEL("Model"),
+    
+    LAYOUTS("Layouts");
+
+    private String value;
+
+    LayoutScopeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static LayoutScopeEnum fromValue(String text) {
+      for (LayoutScopeEnum b : LayoutScopeEnum.values()) {
+        if (String.valueOf(b.value).equals(text)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<LayoutScopeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final LayoutScopeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public LayoutScopeEnum read(final JsonReader jsonReader) throws IOException {
+        String value = jsonReader.nextString();
+        return LayoutScopeEnum.fromValue(String.valueOf(value));
+      }
+    }
+  }
+
+  @SerializedName("layoutScope")
+  private LayoutScopeEnum layoutScope = null;
+
   @SerializedName("drawType")
   private DrawTypeEnum drawType = null;
 
@@ -128,6 +180,24 @@ public class CadLoadOptions extends LoadOptions {
 
   public void setLayoutNames(List<String> layoutNames) {
     this.layoutNames = layoutNames;
+  }
+
+  public CadLoadOptions layoutScope(LayoutScopeEnum layoutScope) {
+    this.layoutScope = layoutScope;
+    return this;
+  }
+
+   /**
+   * Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+   * @return layoutScope
+  **/
+  @ApiModelProperty(required = true, value = "Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.")
+  public LayoutScopeEnum getLayoutScope() {
+    return layoutScope;
+  }
+
+  public void setLayoutScope(LayoutScopeEnum layoutScope) {
+    this.layoutScope = layoutScope;
   }
 
   public CadLoadOptions drawType(DrawTypeEnum drawType) {
@@ -195,6 +265,7 @@ public class CadLoadOptions extends LoadOptions {
     }
     CadLoadOptions cadLoadOptions = (CadLoadOptions) o;
     return Objects.equals(this.layoutNames, cadLoadOptions.layoutNames) &&
+        Objects.equals(this.layoutScope, cadLoadOptions.layoutScope) &&
         Objects.equals(this.drawType, cadLoadOptions.drawType) &&
         Objects.equals(this.drawColor, cadLoadOptions.drawColor) &&
         Objects.equals(this.backgroundColor, cadLoadOptions.backgroundColor) &&
@@ -203,7 +274,7 @@ public class CadLoadOptions extends LoadOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(layoutNames, drawType, drawColor, backgroundColor, super.hashCode());
+    return Objects.hash(layoutNames, layoutScope, drawType, drawColor, backgroundColor, super.hashCode());
   }
 
 
@@ -213,6 +284,7 @@ public class CadLoadOptions extends LoadOptions {
     sb.append("class CadLoadOptions {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    layoutNames: ").append(toIndentedString(layoutNames)).append("\n");
+    sb.append("    layoutScope: ").append(toIndentedString(layoutScope)).append("\n");
     sb.append("    drawType: ").append(toIndentedString(drawType)).append("\n");
     sb.append("    drawColor: ").append(toIndentedString(drawColor)).append("\n");
     sb.append("    backgroundColor: ").append(toIndentedString(backgroundColor)).append("\n");
